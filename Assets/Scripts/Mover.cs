@@ -4,13 +4,13 @@ public class Mover : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 10f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Start é chamado uma vez antes da primeira execução do Update após o MonoBehaviour ser criado
     void Start()
     {
         PrintInstructions();
     }
 
-    // Update is called once per frame
+    // Update é chamado uma vez por frame
     void Update()
     {
         MovePlayer();
@@ -18,9 +18,9 @@ public class Mover : MonoBehaviour
 
     void PrintInstructions()
     {
-        Debug.Log("Welcome to the game!");
-        Debug.Log("Move your player with WASD or arrow keys.");
-        Debug.Log("Don't hit the walls!");
+        Debug.Log("Bem-vindo ao jogo!");
+        Debug.Log("Mova seu jogador com WASD ou teclas direcionais.");
+        Debug.Log("Não bata nas paredes!");
     }
 
     void MovePlayer()
@@ -28,6 +28,26 @@ public class Mover : MonoBehaviour
         float xValue = Input.GetAxis("Horizontal") * Time.deltaTime * moveSpeed;
         float zValue = Input.GetAxis("Vertical") * Time.deltaTime * moveSpeed;
 
-        transform.Translate(xValue, 0f, zValue);
+        // Cria o vetor de movimento baseado no input (frente/trás e lados)
+        Vector3 movement = new Vector3(xValue, 0f, zValue);
+
+        // Caso haja uma câmera na cena, aplicamos a rotação dela no nosso movimento, ignorando o eixo Y (para não voar)
+        if (Camera.main != null)
+        {
+            Vector3 camForward = Camera.main.transform.forward;
+            Vector3 camRight = Camera.main.transform.right;
+
+            camForward.y = 0;
+            camRight.y = 0;
+
+            camForward.Normalize();
+            camRight.Normalize();
+
+            // O movimento final será a junção da direção da câmera multiplicada pelas teclas que apertamos
+            movement = (camForward * zValue) + (camRight * xValue);
+        }
+
+        // Space.World garante que nos movemos baseados no mundo, e não no fato do nosso próprio objeto estar rotacionado
+        transform.Translate(movement, Space.World);
     }
 }

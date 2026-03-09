@@ -53,3 +53,13 @@ sysinfo.txt
 
 # Crashlytics generated file
 crashlytics-build.properties
+
+# --- Custom Ignored Paths ---
+ObstacleDodge-Windows/
+ObstacleDodge-Web/
+ObstacleDodge-Mac.app/
+My project_BurstDebugInformation_DoNotShip/
+GeneratedAssets/
+*.zip
+ziN*
+mono_crash.*.json

@@ -4,13 +4,22 @@ public class ObjectHit : MonoBehaviour
 {
     private void OnCollisionEnter(Collision other)
     {
-        // Don't change color if we hit the player itself or things we shouldn't care about
-        if (other.gameObject.tag != "Player" && other.gameObject.tag != "Hit")
+        // Mudamos a cor SOMENTE se bater no jogador e se este objeto ainda não foi atingido
+        if (other.gameObject.tag == "Player" && gameObject.tag != "Hit")
         {
-            // Get the MeshRenderer component to change the material color
-            GetComponent<MeshRenderer>().material.color = Color.red;
-            
-            // Helpful to tag it so we know we already hit it (optional but good practice)
+            // Se for obstáculo, pinte de preto. Caso contrário, nós assumimos que é parede, pintamos de vermelho.
+            if (gameObject.name.Contains("Obstacle"))
+            {
+                GetComponent<MeshRenderer>().material.color = Color.black;
+                Debug.Log("Você bateu num obstáculo!");
+            }
+            else
+            {
+                GetComponent<MeshRenderer>().material.color = Color.red;
+                Debug.Log("Você bateu numa parede!");
+            }
+
+            // Útil marcá-lo para sabermos que já o atingimos (opcional, mas boa prática)
             gameObject.tag = "Hit";
         }
     }
