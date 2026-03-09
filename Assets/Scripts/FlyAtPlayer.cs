@@ -33,8 +33,13 @@ public class FlyAtPlayer : MonoBehaviour
     {
         if (player == null) return;
 
-        transform.position = Vector3.MoveTowards(transform.position, playerPosition, speed * Time.deltaTime);
+        MoveToPlayer();
         DestroyWhenReached();
+    }
+
+    void MoveToPlayer()
+    {
+        transform.position = Vector3.MoveTowards(transform.position, playerPosition, speed * Time.deltaTime);
     }
 
     void DestroyWhenReached()

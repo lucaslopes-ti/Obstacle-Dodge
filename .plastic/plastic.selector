@@ -1,4 +1,3 @@
 repository "My project/ObstacleDodge@4674162653672@cloud"
   path "/"
-    br "/main"
-    co "/main"
+    smartbranch "/main"
